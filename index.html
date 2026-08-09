@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raakesh Raja Ramachandran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0D1117;
+      --bg2:       #161B22;
+      --bg3:       #1C2128;
+      --border:    #30363D;
+      --text:      #E6EDF3;
+      --muted:     #8B949E;
+      --orange:    #F47C3A;
+      --orange-dim:#7A3D1A;
+      --teal:      #2DD4BF;
+      --teal-dim:  #134E4A;
+      --mono:      'JetBrains Mono', monospace;
+      --sans:      'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2.5rem;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--orange);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7rem 2.5rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-prompt {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-prompt::before {
+      content: '>';
+      color: var(--orange);
+    }
+
+    .hero-name {
+      font-family: var(--mono);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.85em;
+      background: var(--orange);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1.1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-title {
+      font-family: var(--mono);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--orange);
+      font-weight: 400;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-bio strong { color: var(--text); font-weight: 500; }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.6rem 1.4rem;
+      border-radius: 4px;
+      border: 1px solid;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #0D1117;
+    }
+
+    .btn-primary:hover {
+      background: #e06b29;
+      text-decoration: none;
+      color: #0D1117;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--muted);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .skill-group-name {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--orange);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover { border-color: var(--orange); }
+
+    .project-card.featured {
+      border-color: var(--orange-dim);
+      grid-column: span 2;
+    }
+
+    .project-card.featured::before {
+      content: 'FEATURED';
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      background: var(--orange-dim);
+      padding: 0.2rem 0.6rem;
+      position: absolute;
+      top: 0; right: 0;
+      border-bottom-left-radius: 4px;
+    }
+
+    .project-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .project-name {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .project-desc strong { color: var(--text); font-weight: 500; }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 2rem;
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-left {
+      text-align: right;
+      padding-top: 0.15rem;
+    }
+
+    .timeline-dates {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .timeline-right {
+      border-left: 1px solid var(--border);
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .timeline-right::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-company {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-role {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .timeline-bullets li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .timeline-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-size: 0.7rem;
+      top: 0.15rem;
+    }
+
+    .timeline-bullets li strong { color: var(--text); font-weight: 500; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--orange);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .contact-icon { font-size: 1.1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { padding: 6rem 1.2rem 3rem; }
+      section { padding: 3.5rem 1.2rem; }
+      .project-card.featured { grid-column: span 1; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
+      .timeline-left { text-align: left; }
+      .timeline-right { border-left: none; padding-left: 0; }
+      .timeline-right::before { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">raakesh.dev</span>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-prompt">systems_engineer --domain=autonomous_vehicles</p>
+  <h1 class="hero-name">Raakesh Raja Ramachandran<span class="cursor"></span></h1>
+  <p class="hero-title">// Systems Engineer · Zoox &nbsp;|&nbsp; ECU Validation · Functional Safety · AI Tooling</p>
+  <p class="hero-bio">
+    6+ years building and validating software for electric and autonomous vehicles at
+    <strong>Zoox</strong>, <strong>Lucid Motors</strong>, and <strong>NIO</strong>.
+    I work at the intersection of <strong>hardware-in-the-loop testing</strong>, <strong>CAN/LIN protocols</strong>,
+    and <strong>functional safety</strong> — and lately, I build <strong>AI-powered agentic tools</strong>
+    that make the whole pipeline faster.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="mailto:raakeshrajakr@gmail.com">&#9993; Get in touch</a>
+    <a class="btn btn-outline" href="https://linkedin.com/in/raakesh" target="_blank">LinkedIn</a>
+    <a class="btn btn-outline" href="https://github.com/raakesh" target="_blank">GitHub</a>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Work</p>
+  <h2 class="section-title">Projects & Contributions</h2>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div class="project-icon">🤖</div>
+      <div class="project-name">AI-Powered Test Automation Agent</div>
+      <p class="project-desc">
+        Built an end-to-end agentic pipeline using <strong>multiple MCP servers</strong> that autonomously
+        monitors CI test failures, diagnoses root causes, generates targeted fixes, and opens pull requests to Git —
+        all without human intervention. Drove a measurable ramp in PR velocity at Zoox and enabled developers
+        to spin up <strong>consistent, reliable test automation</strong> for new features significantly faster.
+      </p>
+      <div class="tags">
+        <span class="tag">MCP</span>
+        <span class="tag">LLM integration</span>
+        <span class="tag">Python</span>
+        <span class="tag">Git automation</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">⚡</div>
+      <div class="project-name">Reserve Energy Monitor</div>
+      <p class="project-desc">
+        Designed and owned <strong>full-cycle validation</strong> of Zoox's Reserve Energy Monitor.
+        Developed an innovative CAPL-based test methodology to validate the monitor well ahead of
+        production release, identified design gaps, recommended improvements, and ran 12V battery
+        characterization tests to support fail-operational calibration.
+      </p>
+      <div class="tags">
+        <span class="tag">CAPL</span>
+        <span class="tag">CANoe</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">Functional Safety</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🔧</div>
+      <div class="project-name">Active Suspension Safety Validation</div>
+      <p class="project-desc">
+        Developed the full test plan for Active Suspension safety monitors and authored
+        <strong>HiL system test cases</strong> in collaboration with Vehicle Systems Integration
+        and firmware teams. Contributed to HARA analysis for suspension and robot modes,
+        ensuring correct ASIL verification methodology was applied.
+      </p>
+      <div class="tags">
+        <span class="tag">HiL</span>
+        <span class="tag">HARA</span>
+        <span class="tag">ISO 26262</span>
+        <span class="tag">Cross-team</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">📱</div>
+      <div class="project-name">SplitSmart</div>
+      <p class="project-desc">
+        Personal project — an <strong>AI-powered group trip planning app</strong> built with React Native,
+        ChromaDB, and Ollama. Uses a local RAG pipeline to provide smart expense splitting and itinerary suggestions.
+        A sandbox for experimenting with agentic UX patterns outside of the automotive world.
+      </p>
+      <div class="tags">
+        <span class="tag">React Native</span>
+        <span class="tag">RAG</span>
+        <span class="tag">ChromaDB</span>
+        <span class="tag">Ollama</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🚗</div>
+      <div class="project-name">Vehicle-Level Test Automation Framework</div>
+      <p class="project-desc">
+        At Lucid Motors, pioneered a <strong>time-synchronized log collection framework</strong>
+        covering AUTOSAR and non-AUTOSAR ECUs (syslog, slog2info, top, memory dumps).
+        Built using Python and ECU-Test; adopted company-wide and cut regression cycle time by 40%.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">ECU-Test</span>
+        <span class="tag">AUTOSAR</span>
+        <span class="tag">ADAS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-dates">2022 — Present</div>
+      </div>
+      <div class="timeline-right">
+        <p class="timeline-company">Zoox · San Mateo, CA</p>
+        <p class="timeline-role">Systems Engineer</p>
+        <ul class="timeline-bullets">
+          <li>AI-powered test agent using MCP servers — automated failure analysis, fix generation, and Git push</li>
+          <li>Full-cycle validation of Reserve Energy Monitor from pre-production through release</li>
+          <li>Active Suspension safety monitor test planning and HiL test case development</li>
+          <li>HARA analysis contributions for power systems, suspension, and robot modes</li>
+          <li>Databricks analysis identifying non-optimal DCDC converter operation</li>
+          <li>ZTF framework updates enabling shift-left validation for new supplier ECU versions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-dates">Sept 2019 — 2022</div>
+      </div>
+      <div class="timeline-right">
+        <p class="timeline-company">Lucid Motors · Newark, CA</p>
+        <p class="timeline-role">Senior Engineer, Software Integration & Validation</p>
+        <ul class="timeline-bullets">
+          <li>Led initial ADAS ECU integration: front camera, short/long range radars, parking control unit</li>
+          <li>Pioneered vehicle-level test automation framework adopted across multiple teams</li>
+          <li>Reproduced SW bugs occurring as rarely as 1-in-5000 operation cycles</li>
+          <li>Executed functional safety test cases for low voltage power distribution</li>
+          <li>Mentored team on automation framework and SW versioning best practices</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-dates">Jan 2019 — Aug 2019</div>
+      </div>
+      <div class="timeline-right">
+        <p class="timeline-company">NIO · San Jose, CA</p>
+        <p class="timeline-role">Software Validation Associate</p>
+        <ul class="timeline-bullets">
+          <li>Automated Digital Cockpit ECU firmware validation in Python on Linux</li>
+          <li>CAN message spoofing with PCAN, CANoe, and CANalyzer</li>
+          <li>Built test suites covering acceptance, functional, and regression testing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-dates">Mar 2018 — Dec 2018</div>
+      </div>
+      <div class="timeline-right">
+        <p class="timeline-company">Michigan Tech · Vehicular Network Technologies Lab</p>
+        <p class="timeline-role">Graduate Research & Teaching Assistant</p>
+        <ul class="timeline-bullets">
+          <li>Research on CAN, LIN, and Automotive Ethernet protocol attributes</li>
+          <li>Mentored graduate students in automotive microcontroller communication labs</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Stack</p>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <p class="skill-group-name">Languages</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">CAPL</span>
+        <span class="tag">Bash</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Automotive Tools</p>
+      <div class="tags">
+        <span class="tag">Vector CANoe</span>
+        <span class="tag">CANalyzer</span>
+        <span class="tag">ECU-Test</span>
+        <span class="tag">PCAN</span>
+        <span class="tag">Wireshark</span>
+        <span class="tag">PicoScope</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Protocols</p>
+      <div class="tags">
+        <span class="tag">CAN</span>
+        <span class="tag">LIN</span>
+        <span class="tag">Automotive Ethernet</span>
+        <span class="tag">UDS</span>
+        <span class="tag">FlexRay</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Safety Standards</p>
+      <div class="tags">
+        <span class="tag">ISO 26262</span>
+        <span class="tag">HARA</span>
+        <span class="tag">ASIL</span>
+        <span class="tag">AUTOSAR</span>
+        <span class="tag">ASPICE</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">AI & Agentic</p>
+      <div class="tags">
+        <span class="tag">MCP</span>
+        <span class="tag">LLM integration</span>
+        <span class="tag">RAG</span>
+        <span class="tag">ChromaDB</span>
+        <span class="tag">Ollama</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Dev & Data</p>
+      <div class="tags">
+        <span class="tag">Git</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">JIRA</span>
+        <span class="tag">PyTest</span>
+        <span class="tag">React Native</span>
+        <span class="tag">Linux</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's talk</p>
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact-grid">
+    <a class="contact-item" href="mailto:raakeshrajakr@gmail.com">
+      <span class="contact-icon">✉</span> raakeshrajakr@gmail.com
+    </a>
+    <a class="contact-item" href="https://linkedin.com/in/raakesh" target="_blank">
+      <span class="contact-icon">in</span> linkedin.com/in/raakesh
+    </a>
+    <a class="contact-item" href="https://github.com/raakesh" target="_blank">
+      <span class="contact-icon">⌥</span> github.com/raakesh
+    </a>
+    <a class="contact-item" href="tel:9063708293">
+      <span class="contact-icon">☏</span> 906-370-8293
+    </a>
+  </div>
+</section>
+
+<footer>
+  built by raakesh raja ramachandran &nbsp;·&nbsp; systems engineer &nbsp;·&nbsp; 2025
+</footer>
+
+</body>
+</html>
