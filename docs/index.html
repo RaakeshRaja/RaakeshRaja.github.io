@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raakesh Raja Ramachandran</title>
+  <title>Raakesh Raja Ramachandran | Systems Engineer, Functional Safety and ECU Validation</title>
+  <meta name="description" content="Systems engineer with 7+ years in automotive and autonomous vehicle validation: ISO 26262 functional safety, SecOC and UN R155 cybersecurity, HiL test automation, and AI-powered test tooling." />
+  <meta property="og:title" content="Raakesh Raja Ramachandran" />
+  <meta property="og:description" content="Functional safety, ECU validation, cybersecurity compliance and AI test tooling for electric and autonomous vehicles." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0D1117" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -25,7 +30,7 @@
       --sans:      'Inter', sans-serif;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
     body {
       background: var(--bg);
@@ -38,8 +43,17 @@
 
     a { color: var(--orange); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
 
-    /* ── NAV ── */
+    .skip-link {
+      position: absolute; left: -999px; top: 8px;
+      background: var(--orange); color: #0D1117;
+      padding: 0.5rem 1rem; border-radius: 4px; z-index: 200;
+      font-family: var(--mono); font-size: 0.8rem;
+    }
+    .skip-link:focus { left: 8px; text-decoration: none; }
+
+    /* NAV */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -61,11 +75,7 @@
       letter-spacing: 0.05em;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
 
     .nav-links a {
       color: var(--muted);
@@ -77,7 +87,7 @@
 
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
-    /* ── HERO ── */
+    /* HERO */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -99,10 +109,7 @@
       gap: 0.5rem;
     }
 
-    .hero-prompt::before {
-      content: '>';
-      color: var(--orange);
-    }
+    .hero-prompt::before { content: '>'; color: var(--orange); }
 
     .hero-name {
       font-family: var(--mono);
@@ -124,10 +131,7 @@
       animation: blink 1.1s step-end infinite;
     }
 
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
     .hero-title {
       font-family: var(--mono);
@@ -141,18 +145,45 @@
     .hero-bio {
       font-size: 1.05rem;
       color: var(--muted);
-      max-width: 600px;
+      max-width: 640px;
       line-height: 1.75;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.2rem;
     }
 
     .hero-bio strong { color: var(--text); font-weight: 500; }
 
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.8rem;
+      max-width: 640px;
+      margin-bottom: 2.4rem;
     }
+
+    .stat {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--orange);
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+    }
+
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 0.2rem;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
 
     .btn {
       font-family: var(--mono);
@@ -169,31 +200,12 @@
       gap: 0.5rem;
     }
 
-    .btn-primary {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #0D1117;
-    }
+    .btn-primary { background: var(--orange); border-color: var(--orange); color: #0D1117; }
+    .btn-primary:hover { background: #e06b29; text-decoration: none; color: #0D1117; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--muted); }
+    .btn-outline:hover { border-color: var(--muted); color: var(--text); text-decoration: none; }
 
-    .btn-primary:hover {
-      background: #e06b29;
-      text-decoration: none;
-      color: #0D1117;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--muted);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--muted);
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* ── SECTIONS ── */
+    /* SECTIONS */
     section {
       max-width: 900px;
       margin: 0 auto;
@@ -218,7 +230,7 @@
       letter-spacing: -0.01em;
     }
 
-    /* ── SKILLS ── */
+    /* SKILLS */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -241,11 +253,7 @@
       margin-bottom: 0.8rem;
     }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
     .tag {
       font-family: var(--mono);
@@ -257,7 +265,9 @@
       color: var(--muted);
     }
 
-    /* ── PROJECTS ── */
+    .tag.hl { border-color: var(--teal-dim); color: var(--teal); }
+
+    /* PROJECTS */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -272,17 +282,14 @@
       display: flex;
       flex-direction: column;
       gap: 0.8rem;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.2s;
       position: relative;
       overflow: hidden;
     }
 
-    .project-card:hover { border-color: var(--orange); }
+    .project-card:hover { border-color: var(--orange); transform: translateY(-2px); }
 
-    .project-card.featured {
-      border-color: var(--orange-dim);
-      grid-column: span 2;
-    }
+    .project-card.featured { border-color: var(--orange-dim); grid-column: span 2; }
 
     .project-card.featured::before {
       content: 'FEATURED';
@@ -297,10 +304,15 @@
       border-bottom-left-radius: 4px;
     }
 
-    .project-icon {
-      font-size: 1.5rem;
-      line-height: 1;
+    .project-meta {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
+
+    .project-icon { font-size: 1.5rem; line-height: 1; }
 
     .project-name {
       font-family: var(--mono);
@@ -318,12 +330,8 @@
 
     .project-desc strong { color: var(--text); font-weight: 500; }
 
-    /* ── EXPERIENCE ── */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
+    /* EXPERIENCE */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
 
     .timeline-item {
       display: grid;
@@ -335,10 +343,7 @@
 
     .timeline-item:last-child { padding-bottom: 0; }
 
-    .timeline-left {
-      text-align: right;
-      padding-top: 0.15rem;
-    }
+    .timeline-left { text-align: right; padding-top: 0.15rem; }
 
     .timeline-dates {
       font-family: var(--mono);
@@ -381,6 +386,17 @@
       margin-bottom: 0.6rem;
     }
 
+    .group-label {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 1rem 0 0.4rem;
+    }
+
+    .group-label:first-of-type { margin-top: 0.2rem; }
+
     .timeline-bullets {
       list-style: none;
       display: flex;
@@ -407,12 +423,26 @@
 
     .timeline-bullets li strong { color: var(--text); font-weight: 500; }
 
-    /* ── CONTACT ── */
-    .contact-grid {
-      display: flex;
+    /* EDUCATION */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
-      flex-wrap: wrap;
     }
+
+    .edu-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .edu-card .edu-school { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+    .edu-card .edu-degree { color: var(--muted); font-size: 0.88rem; }
+    .edu-card .edu-date { font-family: var(--mono); font-size: 0.7rem; color: var(--teal); margin-top: 0.4rem; }
+
+    /* CONTACT */
+    .contact-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
 
     .contact-item {
       background: var(--bg2);
@@ -428,15 +458,10 @@
       transition: border-color 0.2s, color 0.2s;
     }
 
-    .contact-item:hover {
-      border-color: var(--orange);
-      color: var(--text);
-      text-decoration: none;
-    }
-
+    .contact-item:hover { border-color: var(--orange); color: var(--text); text-decoration: none; }
     .contact-icon { font-size: 1.1rem; }
 
-    /* ── FOOTER ── */
+    /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
       padding: 2rem 2.5rem;
@@ -447,10 +472,15 @@
       letter-spacing: 0.05em;
     }
 
-    /* ── RESPONSIVE ── */
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
     @media (max-width: 640px) {
       nav { padding: 0 1.2rem; }
-      .nav-links { gap: 1.2rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.78rem; }
       .hero { padding: 6rem 1.2rem 3rem; }
       section { padding: 3.5rem 1.2rem; }
       .project-card.featured { grid-column: span 1; }
@@ -462,13 +492,18 @@
 
     @media (prefers-reduced-motion: reduce) {
       .cursor { animation: none; opacity: 1; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .project-card:hover { transform: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
+<a class="skip-link" href="#projects">Skip to content</a>
+
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
   <span class="nav-logo">raakesh.dev</span>
   <ul class="nav-links">
     <li><a href="#projects">Projects</a></li>
@@ -479,38 +514,60 @@
 </nav>
 
 <!-- HERO -->
-<div class="hero">
+<header class="hero">
   <p class="hero-prompt">systems_engineer --domain=autonomous_vehicles</p>
-  <h1 class="hero-name">Raakesh Raja Ramachandran<span class="cursor"></span></h1>
-  <p class="hero-title">// Systems Engineer · Zoox &nbsp;|&nbsp; ECU Validation · Functional Safety · AI Tooling</p>
+  <h1 class="hero-name">Raakesh Raja Ramachandran<span class="cursor" aria-hidden="true"></span></h1>
+  <p class="hero-title">// Systems Engineer · Zoox &nbsp;|&nbsp; Functional Safety · ECU Validation · Cybersecurity · AI Tooling</p>
   <p class="hero-bio">
-    6+ years building and validating software for electric and autonomous vehicles at
+    7+ years integrating, verifying, and validating ECU software for electric and autonomous vehicles at
     <strong>Zoox</strong>, <strong>Lucid Motors</strong>, and <strong>NIO</strong>.
-    I work at the intersection of <strong>hardware-in-the-loop testing</strong>, <strong>CAN/LIN protocols</strong>,
-    and <strong>functional safety</strong> — and lately, I build <strong>AI-powered agentic tools</strong>
-    that make the whole pipeline faster.
+    I work across <strong>ISO 26262 functional safety</strong>, <strong>hardware-in-the-loop testing</strong>,
+    <strong>CAN, LIN and Automotive Ethernet networks</strong>, and <strong>UN R155 cybersecurity</strong>,
+    and lately I build <strong>AI-powered agentic tools</strong> that make the whole test pipeline faster.
   </p>
+
+  <div class="stats" role="list">
+    <div class="stat" role="listitem">
+      <div class="stat-num">7+ yrs</div>
+      <div class="stat-label">EV and AV ECU integration and validation</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="stat-num">+10%</div>
+      <div class="stat-label">fleet uptime from low SOC fault fixes</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="stat-num">2E-4</div>
+      <div class="stat-label">occurrence-rate bugs reproduced and root-caused</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="stat-num">R155</div>
+      <div class="stat-label">SecOC compliance on Lucid Air and Gravity</div>
+    </div>
+  </div>
+
   <div class="hero-cta">
     <a class="btn btn-primary" href="mailto:raakeshrajakr@gmail.com">&#9993; Get in touch</a>
-    <a class="btn btn-outline" href="https://linkedin.com/in/raakesh" target="_blank">LinkedIn</a>
-    <a class="btn btn-outline" href="https://github.com/raakesh" target="_blank">GitHub</a>
+    <a class="btn btn-outline" href="https://linkedin.com/in/raakesh" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn-outline" href="https://github.com/raakesh" target="_blank" rel="noopener">GitHub</a>
   </div>
-</div>
+</header>
 
+<main>
 <!-- PROJECTS -->
 <section id="projects">
   <p class="section-label">Work</p>
-  <h2 class="section-title">Projects & Contributions</h2>
+  <h2 class="section-title">Projects &amp; Contributions</h2>
   <div class="projects-grid">
 
-    <div class="project-card featured">
+    <div class="project-card featured reveal">
       <div class="project-icon">🤖</div>
+      <div class="project-meta">Zoox · AI tooling</div>
       <div class="project-name">AI-Powered Test Automation Agent</div>
       <p class="project-desc">
-        Built an end-to-end agentic pipeline using <strong>multiple MCP servers</strong> that autonomously
-        monitors CI test failures, diagnoses root causes, generates targeted fixes, and opens pull requests to Git —
-        all without human intervention. Drove a measurable ramp in PR velocity at Zoox and enabled developers
-        to spin up <strong>consistent, reliable test automation</strong> for new features significantly faster.
+        Built an end-to-end agentic pipeline using <strong>multiple MCP servers</strong> that monitors CI test
+        failures, diagnoses root causes, generates targeted fixes, and opens pull requests to Git.
+        Cut test development time across the team and let developers stand up
+        <strong>consistent, reliable test automation</strong> for new features significantly faster.
       </p>
       <div class="tags">
         <span class="tag">MCP</span>
@@ -521,14 +578,16 @@
       </div>
     </div>
 
-    <div class="project-card">
+    <div class="project-card reveal">
       <div class="project-icon">⚡</div>
+      <div class="project-meta">Zoox · Power safety</div>
       <div class="project-name">Reserve Energy Monitor</div>
       <p class="project-desc">
-        Designed and owned <strong>full-cycle validation</strong> of Zoox's Reserve Energy Monitor.
-        Developed an innovative CAPL-based test methodology to validate the monitor well ahead of
-        production release, identified design gaps, recommended improvements, and ran 12V battery
-        characterization tests to support fail-operational calibration.
+        Owned the <strong>end-to-end verification strategy</strong> for power system safety monitors.
+        Developed a CAPL-based test approach well ahead of production release, identified design
+        deficiencies, recommended improvements, and led validation through to <strong>production sign-off</strong>.
+        Ran 12V battery load characterization in the vehicle to design for fail-operational behavior and
+        support monitor calibration.
       </p>
       <div class="tags">
         <span class="tag">CAPL</span>
@@ -538,29 +597,100 @@
       </div>
     </div>
 
-    <div class="project-card">
+    <div class="project-card reveal">
+      <div class="project-icon">🛡️</div>
+      <div class="project-meta">Zoox · ISO 26262</div>
+      <div class="project-name">Low Voltage Power Safety Lifecycle</div>
+      <p class="project-desc">
+        Contributed to the <strong>safety goals, FSR, TSR and ASIL decomposition</strong> for low voltage
+        power distribution. Signed <strong>Development Interface Agreements</strong> with Tier 1 suppliers of
+        battery monitoring ECUs such as the Intelligent Battery Sensor, and set up V&amp;V strategy with
+        requirement-level traceability per ISO 26262 Parts 4 and 8.
+      </p>
+      <div class="tags">
+        <span class="tag">FSR / TSR</span>
+        <span class="tag">ASIL decomposition</span>
+        <span class="tag">DIA</span>
+        <span class="tag">Traceability</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
       <div class="project-icon">🔧</div>
+      <div class="project-meta">Zoox · Chassis safety</div>
       <div class="project-name">Active Suspension Safety Validation</div>
       <p class="project-desc">
-        Developed the full test plan for Active Suspension safety monitors and authored
-        <strong>HiL system test cases</strong> in collaboration with Vehicle Systems Integration
-        and firmware teams. Contributed to HARA analysis for suspension and robot modes,
-        ensuring correct ASIL verification methodology was applied.
+        Wrote the test plan for Active Suspension safety monitors and built
+        <strong>HiL system test cases</strong> with Vehicle Systems Integration and firmware teams.
+        Reviewed the suspension HARA and derived safety goals, confirmed V&amp;V coverage for every
+        requirement, and <strong>quantified residual risk</strong> on open points using S/E/C ratings.
       </p>
       <div class="tags">
         <span class="tag">HiL</span>
         <span class="tag">HARA</span>
-        <span class="tag">ISO 26262</span>
+        <span class="tag">Residual risk</span>
         <span class="tag">Cross-team</span>
       </div>
     </div>
 
-    <div class="project-card">
+    <div class="project-card reveal">
+      <div class="project-icon">🔐</div>
+      <div class="project-meta">Lucid Motors · Cybersecurity</div>
+      <div class="project-name">SecOC and UN R155 Compliance</div>
+      <p class="project-desc">
+        Led system integration and verification of the <strong>Secure Onboard Communication (SecOC)</strong>
+        channel on the vehicle access control system for Lucid Air and Gravity, driving
+        <strong>UN R155 cybersecurity compliance</strong> from integration through production.
+      </p>
+      <div class="tags">
+        <span class="tag hl">SecOC</span>
+        <span class="tag hl">UN R155</span>
+        <span class="tag">CAN</span>
+        <span class="tag">Access control</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🚗</div>
+      <div class="project-meta">Lucid Motors · Test infrastructure</div>
+      <div class="project-name">Vehicle-Level Test Automation Framework</div>
+      <p class="project-desc">
+        Pioneered a <strong>time-synchronized log collection framework</strong>
+        covering AUTOSAR and non-AUTOSAR ECUs (syslog, slog2info, top, memory dumps).
+        Built with Python and ECU-Test, and adopted across multiple teams to run fast, repeatable system-level tests.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">ECU-Test</span>
+        <span class="tag">AUTOSAR</span>
+        <span class="tag">ADAS</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">📡</div>
+      <div class="project-meta">Zoox · Field issues</div>
+      <div class="project-name">Fault Injection and Field Defect Response</div>
+      <p class="project-desc">
+        Expanded fault-injection coverage on the log-replay framework to reproduce a
+        <strong>field radar reset</strong> that interrupted a robotaxi mission, then verified firmware
+        recovery on the hotfix. Led a cross-functional fix for another field defect with a decision matrix
+        and statistical exposure analysis.
+      </p>
+      <div class="tags">
+        <span class="tag">Fault injection</span>
+        <span class="tag">Log replay</span>
+        <span class="tag">Root cause</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
       <div class="project-icon">📱</div>
+      <div class="project-meta">Personal project</div>
       <div class="project-name">SplitSmart</div>
       <p class="project-desc">
-        Personal project — an <strong>AI-powered group trip planning app</strong> built with React Native,
-        ChromaDB, and Ollama. Uses a local RAG pipeline to provide smart expense splitting and itinerary suggestions.
+        An <strong>AI-powered group trip planning app</strong> built with React Native,
+        ChromaDB, and Ollama. Uses a local RAG pipeline for smart expense splitting and itinerary suggestions.
         A sandbox for experimenting with agentic UX patterns outside of the automotive world.
       </p>
       <div class="tags">
@@ -568,22 +698,6 @@
         <span class="tag">RAG</span>
         <span class="tag">ChromaDB</span>
         <span class="tag">Ollama</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-icon">🚗</div>
-      <div class="project-name">Vehicle-Level Test Automation Framework</div>
-      <p class="project-desc">
-        At Lucid Motors, pioneered a <strong>time-synchronized log collection framework</strong>
-        covering AUTOSAR and non-AUTOSAR ECUs (syslog, slog2info, top, memory dumps).
-        Built using Python and ECU-Test; adopted company-wide and cut regression cycle time by 40%.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">ECU-Test</span>
-        <span class="tag">AUTOSAR</span>
-        <span class="tag">ADAS</span>
       </div>
     </div>
 
@@ -596,66 +710,90 @@
   <h2 class="section-title">Experience</h2>
   <div class="timeline">
 
-    <div class="timeline-item">
+    <div class="timeline-item reveal">
       <div class="timeline-left">
-        <div class="timeline-dates">2022 — Present</div>
+        <div class="timeline-dates">Dec 2024 to Present</div>
       </div>
       <div class="timeline-right">
-        <p class="timeline-company">Zoox · San Mateo, CA</p>
+        <p class="timeline-company">Zoox · Foster City, CA</p>
         <p class="timeline-role">Systems Engineer</p>
+
+        <p class="group-label">Functional safety</p>
         <ul class="timeline-bullets">
-          <li>AI-powered test agent using MCP servers — automated failure analysis, fix generation, and Git push</li>
-          <li>Full-cycle validation of Reserve Energy Monitor from pre-production through release</li>
-          <li>Active Suspension safety monitor test planning and HiL test case development</li>
-          <li>HARA analysis contributions for power systems, suspension, and robot modes</li>
+          <li>Contributed to <strong>safety goals, FSR, TSR and ASIL decomposition</strong> for low voltage power distribution</li>
+          <li>Contributed to the <strong>HARA</strong> for power systems, suspension, and robot modes, and authored methodology docs so teams applied the right verification approach to each ASIL-rated hazard</li>
+          <li>Signed <strong>DIAs</strong> with Tier 1 suppliers of battery monitoring ECUs such as the IBS, defining safety responsibilities per ISO 26262 Part 8</li>
+          <li>Reviewed the active suspension HARA, confirmed V&amp;V coverage, and quantified residual risk on open points with S/E/C ratings</li>
+          <li>Serve on the safety firmware <strong>change control board</strong>, gating safety-critical code changes for validation</li>
+        </ul>
+
+        <p class="group-label">Verification and power systems</p>
+        <ul class="timeline-bullets">
+          <li>Owned the end-to-end verification strategy for power system safety monitors, from a CAPL-based approach built ahead of release through <strong>production sign-off</strong></li>
+          <li>Ran in-vehicle 12V battery load characterization to design the monitor for fail-operational behavior and support calibration</li>
+          <li>Wrote the Active Suspension safety monitor test plan and built HiL test cases with integration and firmware teams</li>
+          <li>Analyzed low vehicle SOC faults and contributed firmware fixes that raised <strong>fleet uptime by 10%</strong> across geofences</li>
+          <li>Executed robot mode testing across operational states, surfacing edge cases before production</li>
           <li>Databricks analysis identifying non-optimal DCDC converter operation</li>
-          <li>ZTF framework updates enabling shift-left validation for new supplier ECU versions</li>
+        </ul>
+
+        <p class="group-label">Tooling and field issues</p>
+        <ul class="timeline-bullets">
+          <li>Built an <strong>AI-powered test agent on MCP servers</strong> that analyzes test failures and generates fixes</li>
+          <li>Updated the ZTF test framework for newer supplier ECU versions, shifting validation left in the V-Model</li>
+          <li>Expanded fault-injection coverage on log replay to reproduce a field radar reset and verify the hotfix</li>
+          <li>Led a cross-functional fix for a field-observed firmware defect using a decision matrix and statistical exposure analysis</li>
         </ul>
       </div>
     </div>
 
-    <div class="timeline-item">
+    <div class="timeline-item reveal">
       <div class="timeline-left">
-        <div class="timeline-dates">Sept 2019 — 2022</div>
+        <div class="timeline-dates">Sept 2019 to Dec 2024</div>
       </div>
       <div class="timeline-right">
         <p class="timeline-company">Lucid Motors · Newark, CA</p>
-        <p class="timeline-role">Senior Engineer, Software Integration & Validation</p>
+        <p class="timeline-role">Senior Engineer, System Integration &amp; Verification</p>
         <ul class="timeline-bullets">
-          <li>Led initial ADAS ECU integration: front camera, short/long range radars, parking control unit</li>
-          <li>Pioneered vehicle-level test automation framework adopted across multiple teams</li>
-          <li>Reproduced SW bugs occurring as rarely as 1-in-5000 operation cycles</li>
-          <li>Executed functional safety test cases for low voltage power distribution</li>
-          <li>Mentored team on automation framework and SW versioning best practices</li>
+          <li>Led <strong>SecOC</strong> integration and verification on the vehicle access control system for Lucid Air and Gravity, driving <strong>UN R155</strong> compliance through production</li>
+          <li>Led initial ADAS ECU integration: front multifunction camera, short and long range radars, parking control unit</li>
+          <li>Executed system-level functional safety test cases for low voltage power distribution</li>
+          <li>Pioneered a vehicle-level test automation framework with time-synchronized logs from AUTOSAR and non-AUTOSAR ECUs</li>
+          <li>Automated system test cases with ECU-Test and in-house Python libraries, with results used across the organization</li>
+          <li>Reproduced and root-caused intermittent bugs with occurrence rates as low as <strong>2E-4</strong>, then validated fixes on fast turnaround</li>
+          <li>Designed and managed subsystem bucks that include only the ECUs each test scope needs, enabling parallel testing and cost savings</li>
+          <li>Wrote a CAPL wake-up script that checks every ECU to catch prototype harness issues before installation</li>
+          <li>Performed prototype and lab car software bring-ups, catching critical issues before vehicle integration</li>
+          <li>Mentored teammates on the automation framework and software versioning best practices</li>
         </ul>
       </div>
     </div>
 
-    <div class="timeline-item">
+    <div class="timeline-item reveal">
       <div class="timeline-left">
-        <div class="timeline-dates">Jan 2019 — Aug 2019</div>
+        <div class="timeline-dates">Jan 2019 to Aug 2019</div>
       </div>
       <div class="timeline-right">
         <p class="timeline-company">NIO · San Jose, CA</p>
         <p class="timeline-role">Software Validation Associate</p>
         <ul class="timeline-bullets">
           <li>Automated Digital Cockpit ECU firmware validation in Python on Linux</li>
-          <li>CAN message spoofing with PCAN, CANoe, and CANalyzer</li>
-          <li>Built test suites covering acceptance, functional, and regression testing</li>
+          <li>Spoofed CAN messages with PCAN, CANoe, and CANalyzer</li>
+          <li>Built build acceptance, functional, and regression suites, and documented longevity test procedures in Confluence</li>
         </ul>
       </div>
     </div>
 
-    <div class="timeline-item">
+    <div class="timeline-item reveal">
       <div class="timeline-left">
-        <div class="timeline-dates">Mar 2018 — Dec 2018</div>
+        <div class="timeline-dates">Mar 2018 to Dec 2018</div>
       </div>
       <div class="timeline-right">
         <p class="timeline-company">Michigan Tech · Vehicular Network Technologies Lab</p>
-        <p class="timeline-role">Graduate Research & Teaching Assistant</p>
+        <p class="timeline-role">Graduate Research &amp; Teaching Assistant</p>
         <ul class="timeline-bullets">
-          <li>Research on CAN, LIN, and Automotive Ethernet protocol attributes</li>
-          <li>Mentored graduate students in automotive microcontroller communication labs</li>
+          <li>Delivered a technical review of CAN, LIN, and Automotive Ethernet protocol attributes</li>
+          <li>Mentored graduate students in microcontroller and automotive protocol labs</li>
         </ul>
       </div>
     </div>
@@ -668,7 +806,26 @@
   <p class="section-label">Stack</p>
   <h2 class="section-title">Technical Skills</h2>
   <div class="skills-grid">
-    <div class="skill-group">
+    <div class="skill-group reveal">
+      <p class="skill-group-name">Functional Safety</p>
+      <div class="tags">
+        <span class="tag hl">ISO 26262</span>
+        <span class="tag">HARA</span>
+        <span class="tag">ASIL</span>
+        <span class="tag">FSR / TSR</span>
+        <span class="tag">DIA</span>
+        <span class="tag">Residual risk</span>
+        <span class="tag">Traceability</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <p class="skill-group-name">Cybersecurity</p>
+      <div class="tags">
+        <span class="tag hl">SecOC</span>
+        <span class="tag hl">UN R155</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
       <p class="skill-group-name">Languages</p>
       <div class="tags">
         <span class="tag">Python</span>
@@ -677,7 +834,7 @@
         <span class="tag">JavaScript</span>
       </div>
     </div>
-    <div class="skill-group">
+    <div class="skill-group reveal">
       <p class="skill-group-name">Automotive Tools</p>
       <div class="tags">
         <span class="tag">Vector CANoe</span>
@@ -686,30 +843,33 @@
         <span class="tag">PCAN</span>
         <span class="tag">Wireshark</span>
         <span class="tag">PicoScope</span>
+        <span class="tag">Oscilloscopes</span>
       </div>
     </div>
-    <div class="skill-group">
-      <p class="skill-group-name">Protocols</p>
+    <div class="skill-group reveal">
+      <p class="skill-group-name">Protocols &amp; Network Files</p>
       <div class="tags">
         <span class="tag">CAN</span>
         <span class="tag">LIN</span>
         <span class="tag">Automotive Ethernet</span>
         <span class="tag">UDS</span>
         <span class="tag">FlexRay</span>
+        <span class="tag">DBC</span>
+        <span class="tag">LDF</span>
+        <span class="tag">ARXML</span>
       </div>
     </div>
-    <div class="skill-group">
-      <p class="skill-group-name">Safety Standards</p>
+    <div class="skill-group reveal">
+      <p class="skill-group-name">Process &amp; Architecture</p>
       <div class="tags">
-        <span class="tag">ISO 26262</span>
-        <span class="tag">HARA</span>
-        <span class="tag">ASIL</span>
         <span class="tag">AUTOSAR</span>
         <span class="tag">ASPICE</span>
+        <span class="tag">V-Model</span>
+        <span class="tag">HiL / SiL</span>
       </div>
     </div>
-    <div class="skill-group">
-      <p class="skill-group-name">AI & Agentic</p>
+    <div class="skill-group reveal">
+      <p class="skill-group-name">AI &amp; Agentic</p>
       <div class="tags">
         <span class="tag">MCP</span>
         <span class="tag">LLM integration</span>
@@ -718,16 +878,40 @@
         <span class="tag">Ollama</span>
       </div>
     </div>
-    <div class="skill-group">
-      <p class="skill-group-name">Dev & Data</p>
+    <div class="skill-group reveal">
+      <p class="skill-group-name">Dev &amp; Data</p>
       <div class="tags">
         <span class="tag">Git</span>
         <span class="tag">Databricks</span>
         <span class="tag">JIRA</span>
+        <span class="tag">JAMA</span>
+        <span class="tag">Confluence</span>
         <span class="tag">PyTest</span>
         <span class="tag">React Native</span>
         <span class="tag">Linux</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Credentials</p>
+  <h2 class="section-title">Education &amp; Certification</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-school">Automotive Functional Safety Professional</div>
+      <div class="edu-degree">SGS TUV SAAR</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-school">Michigan Technological University</div>
+      <div class="edu-degree">M.S. in Electrical Engineering</div>
+      <div class="edu-date">Aug 2019</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-school">Anna University, Chennai</div>
+      <div class="edu-degree">B.E. in Electronics and Communication Engineering</div>
+      <div class="edu-date">May 2017</div>
     </div>
   </div>
 </section>
@@ -740,21 +924,38 @@
     <a class="contact-item" href="mailto:raakeshrajakr@gmail.com">
       <span class="contact-icon">✉</span> raakeshrajakr@gmail.com
     </a>
-    <a class="contact-item" href="https://linkedin.com/in/raakesh" target="_blank">
+    <a class="contact-item" href="https://linkedin.com/in/raakesh" target="_blank" rel="noopener">
       <span class="contact-icon">in</span> linkedin.com/in/raakesh
     </a>
-    <a class="contact-item" href="https://github.com/raakesh" target="_blank">
+    <a class="contact-item" href="https://github.com/raakesh" target="_blank" rel="noopener">
       <span class="contact-icon">⌥</span> github.com/raakesh
     </a>
-    <a class="contact-item" href="tel:9063708293">
-      <span class="contact-icon">☏</span> 906-370-8293
+    <a class="contact-item" href="tel:+19063708293">
+      <span class="contact-icon">☏</span> +1 906-370-8293
     </a>
   </div>
 </section>
+</main>
 
 <footer>
-  built by raakesh raja ramachandran &nbsp;·&nbsp; systems engineer &nbsp;·&nbsp; 2025
+  built by raakesh raja ramachandran &nbsp;·&nbsp; systems engineer &nbsp;·&nbsp; 2026
 </footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 
 </body>
 </html>
